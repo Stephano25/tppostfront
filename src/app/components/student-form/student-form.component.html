@@ -1,0 +1,78 @@
+<div class="form-container">
+  <h2>➕ Ajouter un étudiant</h2>
+  
+  <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="first_name">Prénom *</label>
+        <input 
+          type="text" 
+          id="first_name" 
+          name="first_name"
+          [(ngModel)]="student.first_name" 
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="last_name">Nom *</label>
+        <input 
+          type="text" 
+          id="last_name" 
+          name="last_name"
+          [(ngModel)]="student.last_name" 
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Genre</label>
+        <select id="gender" name="gender" [(ngModel)]="student.gender">
+          <option value="">Non précisé</option>
+          <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date_of_birth">Date naissance</label>
+        <input 
+          type="date" 
+          id="date_of_birth" 
+          name="date_of_birth"
+          [(ngModel)]="student.date_of_birth">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email"
+          [(ngModel)]="student.email">
+      </div>
+
+      <div class="form-group">
+        <label for="country_of_birth">Pays</label>
+        <input 
+          type="text" 
+          id="country_of_birth" 
+          name="country_of_birth"
+          [(ngModel)]="student.country_of_birth">
+      </div>
+
+      <div class="form-group">
+        <label for="bug">Statut bug *</label>
+        <select id="bug" name="bug" [(ngModel)]="student.bug" required>
+          <option *ngFor="let status of bugStatuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!studentForm.form.valid">
+        Ajouter l'étudiant
+      </button>
+      <button type="button" (click)="resetForm()">Réinitialiser</button>
+    </div>
+  </form>
+</div>

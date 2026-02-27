@@ -1,0 +1,18 @@
+<div class="app-container">
+  <header>
+    <h1>🎓 {{ title }}</h1>
+    <nav>
+      <a routerLink="/students" routerLinkActive="active">📋 Liste</a>
+      <a routerLink="/add" routerLinkActive="active">➕ Ajouter</a>
+      <a routerLink="/stats" routerLinkActive="active">📊 Statistiques</a>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer>
+    <p>TP PostgreSQL - NestJS + Angular</p>
+  </footer>
+</div>

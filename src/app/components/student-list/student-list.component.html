@@ -1,0 +1,51 @@
+<div class="student-list-container">
+  <h2>📋 Liste des étudiants</h2>
+  
+  <div class="filter-section">
+    <label for="bugFilter">Filtrer par statut :</label>
+    <select 
+      id="bugFilter" 
+      [(ngModel)]="selectedStatus" 
+      (change)="onStatusChange()">
+      <option *ngFor="let status of bugStatuses" [value]="status">
+        {{ status === 'all' ? 'Tous' : status }}
+      </option>
+    </select>
+  </div>
+
+  <div class="table-responsive">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>Genre</th>
+          <th>Date naissance</th>
+          <th>Email</th>
+          <th>Pays</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td>{{ student.id }}</td>
+          <td>{{ student.first_name }}</td>
+          <td>{{ student.last_name }}</td>
+          <td>{{ student.gender || '-' }}</td>
+          <td>{{ formatDate(student.date_of_birth) }}</td>
+          <td>{{ student.email || '-' }}</td>
+          <td>{{ student.country_of_birth || '-' }}</td>
+          <td>
+            <span [class]="getBugClass(student.bug)">
+              {{ student.bug }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="filteredStudents.length === 0">
+          <td colspan="8" class="no-data">Aucun étudiant trouvé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

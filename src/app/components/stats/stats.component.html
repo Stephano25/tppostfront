@@ -1,0 +1,47 @@
+<div class="stats-container">
+  <div class="stat-card total">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <div class="stat-label">Total étudiants</div>
+      <div class="stat-value">{{ totalStudents }}</div>
+    </div>
+  </div>
+
+  <div class="stat-card bug">
+    <div class="stat-icon">📊</div>
+    <div class="stat-info">
+      <div class="stat-label">Par statut</div>
+      <div class="stat-bugs" *ngIf="statsByBug.length > 0; else noBugStats">
+        <span *ngFor="let stat of statsByBug" [class]="'bug-' + stat.bug">
+          {{ stat.bug }}: {{ stat.count }}
+        </span>
+      </div>
+      <ng-template #noBugStats>
+        <div class="no-data">Aucune donnée</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="stat-card country">
+    <div class="stat-icon">🌍</div>
+    <div class="stat-info">
+      <div class="stat-label">Top pays</div>
+      <div class="stat-countries" *ngIf="statsByCountry.length > 0; else noCountryStats">
+        <div *ngFor="let country of statsByCountry.slice(0, 3)" class="country-item">
+          <span>{{ country.country || 'Inconnu' }}</span>
+          <span class="country-count">{{ country.count }}</span>
+        </div>
+      </div>
+      <ng-template #noCountryStats>
+        <div class="no-data">Aucune donnée</div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- Ajoutez ce bouton pour recharger manuellement si besoin -->
+<div class="reload-button" style="text-align: right; margin-top: 10px;">
+  <button (click)="loadStats()" style="padding: 5px 10px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">
+    ↻ Recharger
+  </button>
+</div>
